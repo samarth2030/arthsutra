@@ -3,23 +3,27 @@
 }
 
 export function inr(amount: number, maximumFractionDigits = 0) {
+  const safe = Number.isFinite(amount) ? amount : 0;
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
     maximumFractionDigits,
     minimumFractionDigits: 0,
-  }).format(Number.isFinite(amount) ? amount : 0);
+  }).format(safe);
 }
 
 export function inrCompact(amount: number) {
-  const abs = Math.abs(amount);
-  if (abs >= 10000000) return `₹${(amount / 10000000).toFixed(2)} Cr`;
-  if (abs >= 100000) return `₹${(amount / 100000).toFixed(2)} L`;
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const abs = Math.abs(safe);
+  const sign = safe < 0 ? "-" : "";
+  if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+  if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
   return inr(amount);
 }
 
 export function pct(value: number, digits = 1) {
-  return `${value.toFixed(digits)}%`;
+  const safe = Number.isFinite(value) ? value : 0;
+  return `${safe.toFixed(digits)}%`;
 }
 
 export function downloadCsv(filename: string, rows: (string | number)[][]) {

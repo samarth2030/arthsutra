@@ -1,11 +1,49 @@
-﻿import type { Metadata } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
+import CookieBanner from "@/components/CookieBanner";
+import { SITE_URL, SITE_NAME, SITE_DEFAULT_DESCRIPTION } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ArthSutra — India Financial Calculator",
-  description:
-    "India-focused financial planning workbench: income tax, SIP growth, loan EMI, retirement corpus, and monthly budget with transparent assumptions and exportable reports.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ArthSutra — Free Indian Income Tax, SIP, Loan & Retirement Calculators",
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "Indian income tax calculator",
+    "FY 2025-26 tax calculator",
+    "new vs old tax regime",
+    "SIP calculator India",
+    "loan EMI calculator",
+    "retirement calculator India",
+    "budget planner India",
+    "INR calculator",
+    "personal finance India",
+  ],
+  openGraph: {
+    title: "ArthSutra — Free Indian Income Tax, SIP, Loan & Retirement Calculators",
+    description: SITE_DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ArthSutra — Free Indian Income Tax, SIP, Loan & Retirement Calculators",
+    description: SITE_DEFAULT_DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#1B1D1F",
 };
 
 export default function RootLayout({
@@ -16,7 +54,9 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <body>
+        <a className="skip-link" href="#calculator">Skip to calculator</a>
         <Providers>{children}</Providers>
+        <CookieBanner />
       </body>
     </html>
   );

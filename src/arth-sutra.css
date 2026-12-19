@@ -176,7 +176,7 @@
     --color-overlay: light-dark(#00000080, #000000CC);
     --color-overlay-hover: light-dark(#0000000D, #ffffff0D);
     --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);
-    --color-text-primary: #1A1A1A;
+    --color-text-primary: #292B2D;
     --color-text-secondary: #5C616B;
     --color-text-disabled: light-dark(#919191, #525252);
     --color-text-accent: #FF3314;
@@ -421,19 +421,19 @@
   }
 
   .astryx-button[data-variant="primary"] {
-    background-color: #141416;
-    border-color: #141416;
-    color: #FFFFFF;
+    background-color: #292B2D;
+    border-color: #292B2D;
+    color: #F1F1EF;
   }
 
   .astryx-button[data-variant="secondary"] {
-    background-color: rgba(255, 255, 255, 0.72);
-    border-color: rgba(26, 26, 26, 0.10);
-    color: #1A1A1A;
+    background-color: rgba(226, 227, 227, 0.72);
+    border-color: #A9ACAF;
+    color: #292B2D;
   }
 
   .astryx-button[data-variant="ghost"] {
-    color: #1A1A1A;
+    color: #292B2D;
   }
 
   .astryx-badge[data-variant="neutral"] {
@@ -584,13 +584,13 @@
   }
 
   .astryx-section[data-variant="muted"] {
-    background-color: rgba(255, 255, 255, 0.42);
+    background-color: rgba(226, 227, 227, 0.52);
   }
 
   .astryx-body {
     background-image: radial-gradient(ellipse 900px 700px at 72% 55%, rgba(255, 59, 29, 0.34) 0%, rgba(255, 59, 29, 0.0) 70%), radial-gradient(ellipse 520px 420px at 80% 35%, rgba(255, 120, 80, 0.22) 0%, rgba(255, 120, 80, 0.0) 72%), linear-gradient(180deg, #ECEEF2 0%, #E2E4E8 38%, #D5D8DE 100%);
     background-color: #E2E4E8;
-    color: #1A1A1A;
+    color: #292B2D;
   }
 
   .astryx-topNav {
@@ -604,15 +604,15 @@
   }
 
   .astryx-iconButton[data-variant="primary"] {
-    background-color: #141416;
-    border-color: #141416;
-    color: #FFFFFF;
+    background-color: #292B2D;
+    border-color: #292B2D;
+    color: #F1F1EF;
   }
 
   .astryx-iconButton[data-variant="secondary"] {
     background-color: rgba(255, 255, 255, 0.82);
-    border-color: rgba(26, 26, 26, 0.10);
-    color: #1A1A1A;
+    border-color: #A9ACAF;
+    color: #292B2D;
   }
 
   .astryx-textInput {
@@ -625,7 +625,7 @@
   }
 
   .astryx-divider {
-    border-color: rgba(26, 26, 26, 0.10);
+    border-color: #A9ACAF;
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }

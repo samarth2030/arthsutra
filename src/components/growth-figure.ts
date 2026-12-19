@@ -30,7 +30,7 @@ const {
 
 const N = 6;
 const CELL = 24;
-const FOOT = 18;
+const FOOT = 23.2; // tiny gap between bars so vertical borders stay visible on both sides
 const HMIN = 10;
 const HMAX = 62;
 const EXT = N * CELL;
@@ -53,6 +53,7 @@ type Col = {
   ring: any;
   inner: any;
   el: any;
+  edges: any;
   dot: any;
   sp: any;
   drawn: number;
@@ -107,6 +108,7 @@ export function mountGrowth(opts: {
     const y1 = y0 + FOOT;
     const ring = rings(x0, y0, x1, y1, 2.4, 0.9);
     const el = solid(g);
+    const edges = mk("path", { class: "sil bar-edge" }, el.g);
     const dot = flatDot(g, C, 1.1, "dot");
     cols.push({
       i,
@@ -117,6 +119,7 @@ export function mountGrowth(opts: {
       ring: ring[0],
       inner: ring[1],
       el,
+      edges,
       dot,
       sp: spring(baseH(i), { eps: 0.03 }),
       drawn: NaN,
@@ -128,6 +131,23 @@ export function mountGrowth(opts: {
     if (Math.abs(h - c.drawn) < 0.01) return;
     c.drawn = h;
     put(c.el, prism(P, front, c.ring, c.inner, 0, h));
+    // Full vertical border lines down to the base plate at the visible corners.
+    const corners: [number, number][] = [[c.x0, c.y0], [c.x1, c.y0], [c.x1, c.y1], [c.x0, c.y1]];
+    let far = 0;
+    for (let k = 1; k < corners.length; k++) {
+      if (corners[k][0] + corners[k][1] < corners[far][0] + corners[far][1]) far = k;
+    }
+    const edgeD = corners
+      .filter((_, k) => k !== far)
+      .map(([x, y]) => {
+        const a = P(x, y, 0);
+        const b = P(x, y, h);
+        return `M ${a[0].toFixed(2)} ${a[1].toFixed(2)} L ${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
+      })
+      .join(" ");
+    c.edges.setAttribute("d", edgeD);
+    c.edges.style.strokeDasharray = "none";
+    c.edges.style.strokeDashoffset = "0";
     const cx = (c.x0 + c.x1) / 2;
     const cy = (c.y0 + c.y1) / 2;
     place(c.dot, P(cx, cy, h + 1.6));
@@ -198,6 +218,7 @@ export function mountGrowth(opts: {
   for (const el of Array.from(
     svg.querySelectorAll("path,line,polyline,polygon,ellipse")
   ) as any[]) {
+    if ((el as any).classList && (el as any).classList.contains("bar-edge")) continue;
     try {
       const len = typeof el.getTotalLength === "function" ? el.getTotalLength() : 0;
       if (len > 0) {
