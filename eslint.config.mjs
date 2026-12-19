@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Astryx theme build outputs are generated:
+    "src/steel-charcoal*",
   ]),
 ]);
 
